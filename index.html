@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KaliOS Web</title>
+<link rel="stylesheet" href="./styles.css" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta name="theme-color" content="#0b1320" />
+</head>
+<body>
+  <!-- Boot Screen -->
+  <div id="boot-screen" class="screen">
+    <div class="boot-inner">
+      <div class="boot-logo">K</div>
+      <h1 class="boot-title">KaliOS <span>Web</span></h1>
+      <div class="boot-bar"><div class="boot-fill"></div></div>
+      <pre id="boot-log" class="boot-log"></pre>
+    </div>
+  </div>
+
+  <!-- Login Screen -->
+  <div id="login-screen" class="screen hidden">
+    <div class="login-card">
+      <div class="login-avatar">root</div>
+      <h2>root@kalios</h2>
+      <p class="muted">Default password: <code>toor</code></p>
+      <form id="login-form">
+        <input id="login-pass" type="password" placeholder="Password" autocomplete="current-password" />
+        <button type="submit">Sign in</button>
+      </form>
+      <div id="login-error" class="error"></div>
+    </div>
+    <div class="login-foot">KaliOS Web · v1.0</div>
+  </div>
+
+  <!-- Desktop -->
+  <div id="desktop" class="screen hidden">
+    <div id="wallpaper"></div>
+    <div id="desktop-icons"></div>
+    <div id="windows-layer"></div>
+    <div id="notifications"></div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+      <button id="start-btn" class="tb-btn">
+        <span class="dot"></span> Apps
+      </button>
+      <div id="task-windows"></div>
+      <div class="spacer"></div>
+      <div id="tray">
+        <div id="cpu-meter" title="CPU">CPU 0%</div>
+        <div id="ram-meter" title="RAM">RAM 0%</div>
+        <button id="notif-btn" class="tb-btn" title="Notifications">🔔</button>
+        <div id="clock"></div>
+        <button id="power-btn" class="tb-btn" title="Power">⏻</button>
+      </div>
+    </div>
+
+    <!-- App menu -->
+    <div id="app-menu" class="hidden">
+      <input id="app-search" placeholder="Search apps..." />
+      <div id="app-grid"></div>
+    </div>
+  </div>
+
+  <!-- Templates -->
+  <template id="window-tpl">
+    <div class="window" tabindex="0">
+      <div class="win-titlebar">
+        <span class="win-icon"></span>
+        <span class="win-title"></span>
+        <div class="win-controls">
+          <button class="win-min" title="Minimize">_</button>
+          <button class="win-max" title="Maximize">▢</button>
+          <button class="win-close" title="Close">✕</button>
+        </div>
+      </div>
+      <div class="win-body"></div>
+      <div class="win-resize"></div>
+    </div>
+  </template>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
